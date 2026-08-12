@@ -1,0 +1,325 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo-container">
+            <a href="index.jsp" class="logo-link">
+                <img src="<%= request.getContextPath() %>/photo/logoMultiman.png" alt="Multiman Logo" class="logo-image">
+            </a>
+        </div>
+        
+        <div class="auth-links">
+            <c:choose>
+                <c:when test="${not empty sessionScope.cont}">
+                    <div class="user-dropdown">
+                        <button class="user-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="username-text">${fn:escapeXml(sessionScope.cont.username)}</span>
+                            <i class="fas fa-caret-down dropdown-arrow"></i>
+                        </button>
+                        <div class="dropdown-content">
+                        <c:if test="${sessionScope.tipCont eq 'admin'}">
+						    <a href="adminDashboard.jsp" class="auth-link">
+						        <i class="fas fa-shield-alt"></i>
+						        <span class="auth-text">Dashboard</span>
+						    </a>
+						</c:if>                       
+                            <a href="profil.jsp?username=${cont.username}"><i class="fas fa-user"></i> <span>Profil</span></a>
+                            <a href="logout.jsp"><i class="fas fa-sign-out-alt"></i> <span>Deconectare</span></a>
+                        </div>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <a href="login.jsp" class="auth-link login-link">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span class="auth-text">Autentificare</span>
+                    </a>
+                    <a href="creareCont.jsp" class="auth-link register-link">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="auth-text">Inregistrare</span>
+                    </a>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Header Styles */
+    .site-header {
+        background-color: #3a5a40;
+        color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        height: 70px;
+        position: sticky;
+        top: 0;
+    }
+    
+    .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+        height: 100%;
+    }
+    
+    .logo-container {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+    
+    .logo-container:hover
+    .logo-link:hover
+    .logo-image:hover
+    {
+    	background-color: none;
+    }
+    
+    .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        height: 100%;
+        transition: transform 0.3s ease;
+    }
+    
+    .logo-image {
+        height: 50px;
+        width: auto;
+        max-width: 270px;
+        object-fit: contain;
+    }
+    
+    .auth-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .auth-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        border: 1px solid white;
+    }
+    
+    .auth-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Dropdown styles */
+    .user-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .user-btn {
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        max-width: 200px;
+        overflow: hidden;
+    }
+    
+    .username-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+        display: inline-block;
+    }
+    
+    .user-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 170px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        z-index: 1;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    
+    .dropdown-content a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background-color 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+    
+    .user-dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .header-container {
+            padding: 0 1rem;
+        }
+        
+        .auth-text {
+            display: none;
+        }
+        
+        .auth-link, 
+        .user-btn {
+            padding: 0.5rem;
+            width: 40px;
+            height: 40px;
+            justify-content: center;
+            border-radius: 50%;
+            min-width: auto;
+            max-width: 40px;
+        }
+        
+        .user-btn .username-text,
+        .user-btn .dropdown-arrow {
+            display: none;
+        }
+        
+        .logo-image {
+            max-width: 200px;
+        }
+        
+        .dropdown-content {
+            right: 0;
+            min-width: 150px;
+        }
+        
+        /* Stil pentru butonul extins pe mobile */
+        .user-dropdown.show-mobile .user-btn {
+            width: auto;
+            max-width: 200px;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+        }
+        
+        .user-dropdown.show-mobile .username-text,
+        .user-dropdown.show-mobile .dropdown-arrow {
+            display: inline;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .logo-image {
+            max-width: 180px;
+        }
+        
+        .auth-link, 
+        .user-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+        
+        .user-btn .username-text {
+            max-width: 80px;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const userDropdown = document.querySelector('.user-dropdown');
+    
+    if (userDropdown) {
+        // Pentru dispozitive mobile - toggle dropdown la click pe buton
+        const userBtn = userDropdown.querySelector('.user-btn');
+        userBtn.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Toggle clasa pentru afișarea completă
+                userDropdown.classList.toggle('show-mobile');
+                
+                const content = userDropdown.querySelector('.dropdown-content');
+                content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            }
+        });
+        
+        // Pentru link-urile din dropdown
+        const dropdownLinks = userDropdown.querySelectorAll('.dropdown-content a');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    // Permite acțiunea normală a link-ului
+                    userDropdown.classList.remove('show-mobile');
+                    userDropdown.querySelector('.dropdown-content').style.display = 'none';
+                }
+            });
+        });
+    }
+    
+    // Închide dropdown-ul când se face click în altă parte
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.user-dropdown')) {
+            const dropdowns = document.querySelectorAll('.user-dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show-mobile');
+                const content = dropdown.querySelector('.dropdown-content');
+                if (content) content.style.display = 'none';
+            });
+        }
+    });
+    
+    // Pentru hover pe desktop
+    if (window.innerWidth > 768) {
+        const dropdowns = document.querySelectorAll('.user-dropdown');
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('mouseenter', function() {
+                this.querySelector('.dropdown-content').style.display = 'block';
+            });
+            
+            dropdown.addEventListener('mouseleave', function() {
+                this.querySelector('.dropdown-content').style.display = 'none';
+            });
+        });
+    }
+    
+    // Ascultă modificări de dimensiune ale ferestrei
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            // Resetează starea pe desktop
+            const dropdowns = document.querySelectorAll('.user-dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show-mobile');
+                const content = dropdown.querySelector('.dropdown-content');
+                if (content) content.style.display = 'none';
+            });
+        }
+    });
+});
+</script>
